@@ -1,0 +1,45 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+
+	return 0;
+}
+
+class Solution
+{
+private:
+	void dfs(int node, vector<int> &vis, stack<int> &st, vector<int> adj[])
+	{
+		vis[node] = 1;
+		for (auto it : adj[node])
+		{
+			if (!vis[it])
+				dfs(it, vis, st, adj);
+		}
+
+		st.push(node); // push node into the stack when it explores all the branches of it.
+	}
+
+public:
+	// Function to return list containing vertices in Topological order.
+	vector<int> topoSort(int n, vector<int> adj[])
+	{
+		// code here
+		vector<int> vis(n, 0);
+		stack<int> st;
+		vector<int> arr;
+
+		for (int i = 0; i < n; i++)
+		{
+			if (!vis[i])
+				dfs(i, vis, st, adj);
+		}
+
+		while (!st.empty())
+			arr.push_back(st.top()), st.pop();
+
+		return arr;
+	}
+};
