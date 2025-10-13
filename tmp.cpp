@@ -1,65 +1,53 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-class DisjointSet
-{
+class DisjointSet {
     vector<int> parent, size;
 
 public:
-    DisjointSet(int n)
-    {
+    DisjointSet(int n) {
         parent.resize(n + 1, 0);
         size.resize(n + 1, 1);
-        for (int i = 0; i <= n; i++)
-        {
+        for (int i = 0; i <= n; i++) {
             parent[i] = i;
         }
     }
 
-    int findUParent(int node)
-    {
-        if (node == parent[node])
+    int findParent(int node) {
+        if (node == parent[node]) {
             return node;
-        return parent[node] = findUParent(parent[node]);
+        }
+        return parent[node] = findParent(parent[node]);
     }
 
-    void unionBySize(int u, int v)
-    {
+    void unionBySize(int u, int v) {
+        int parentU = findParent(u);
+        int parentV = findParent(v);
 
-        int up_u = findUParent(u);
-        int up_v = findUParent(v);
-
-        if (up_u == up_v)
+        if (parentU == parentV) {
             return;
-        if (size[up_v] > size[up_u])
-        {
-            parent[up_u] = up_v;
-            size[up_v] += size[up_u];
-        }
-        else
-        {
-            parent[up_v] = up_u;
-            size[up_u] += size[up_v];
         }
 
-        // printParent();
+        if (size[parentV] > size[parentU]) {
+            parent[parentU] = parentV;
+            size[parentV] += size[parentU];
+        } else {
+            parent[parentV] = parentU;
+            size[parentU] += size[parentV];
+        }
     }
-    void printParent()
-    {
-        for (int i = 0; i < parent.size(); i++)
-        {
+
+    void printParent() {
+        for (int i = 0; i < parent.size(); i++) {
             cout << parent[i] << " ";
         }
         cout << endl;
     }
 };
 
-int main()
-{
+int main() {
     int n;
-    cin>>n;
-
-
+    cin >> n;
 
     return 0;
 }

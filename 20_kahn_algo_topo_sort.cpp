@@ -1,37 +1,41 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Function to return list containing vertices in Topological order.
+// Function to return list containing vertices in Topological order using Kahn's algorithm
 vector<int> topoSort(int V, vector<int> adj[]) {
-  // by using kahn's algo.
-  int n = V;
-//   vector<int> vis(n, 0);
-  vector<int> indegree(n, 0);
-  for (int i = 0; i < n; i++) {
-    for (auto it : adj[i]) {
-      indegree[it]++;
+    int n = V;
+    vector<int> indegree(n, 0);
+    
+    // Calculate indegree for each node
+    for (int i = 0; i < n; i++) {
+        for (auto neighbor : adj[i]) {
+            indegree[neighbor]++;
+        }
     }
-  }
 
-  queue<int> q;
-  for (int i = 0; i < n; i++) {
-    if (indegree[i] == 0)
-      q.push(i);
-  }
-
-  vector<int> ans;
-  while (!q.empty()) {
-    int node = q.front();
-    q.pop();
-
-    ans.push_back(node);
-
-    for (auto it : adj[node]) {
-      indegree[it]--;
-      if (indegree[it] == 0)
-        q.push(it);
+    // Find all nodes with indegree 0
+    queue<int> queue;
+    for (int i = 0; i < n; i++) {
+        if (indegree[i] == 0) {
+            queue.push(i);
+        }
     }
-  }
 
-  return ans;
+    vector<int> result;
+    while (!queue.empty()) {
+        int currentNode = queue.front();
+        queue.pop();
+
+        result.push_back(currentNode);
+
+        // Process all neighbors
+        for (auto neighbor : adj[currentNode]) {
+            indegree[neighbor]--;
+            if (indegree[neighbor] == 0) {
+                queue.push(neighbor);
+            }
+        }
+    }
+
+    return result;
 }

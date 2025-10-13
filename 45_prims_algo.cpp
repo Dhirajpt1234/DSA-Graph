@@ -2,40 +2,38 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Function to find sum of weights of edges of the Minimum Spanning Tree.
-int spanningTree(int V, vector<vector<int>> adj[])
-{
-    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
-    vector<int> vis(V, 0);
-    pq.push({0, 0}); // initial set up is this.
+// Function to find sum of weights of edges of the Minimum Spanning Tree using Prim's algorithm
+int spanningTree(int V, vector<vector<int>> adj[]) {
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> minHeap;
+    vector<int> visited(V, 0);
+    minHeap.push({0, 0}); // Start with node 0 and weight 0
 
-    int sm = 0;
+    int totalWeight = 0;
 
-    while (!pq.empty())
-    {
-        int node = pq.top().second;
-        int wt = pq.top().first;
+    while (!minHeap.empty()) {
+        int currentNode = minHeap.top().second;
+        int currentWeight = minHeap.top().first;
+        minHeap.pop();
 
-        pq.pop();
-
-        if (vis[node] == 1) // if any node is already taken , skip it , don't explore it.
+        // If node is already visited, skip it
+        if (visited[currentNode] == 1) {
             continue;
+        }
 
-        vis[node] = 1; // if any node is not already taken ,take it. visit it.
-        sm += wt;
+        // Mark node as visited and add weight to total
+        visited[currentNode] = 1;
+        totalWeight += currentWeight;
 
-        // iterate over its adajacents and push them into the pq if it is not visited yet.
-        for (auto it : adj[node])
-        {
-            int adjNode = it[0];
-            int adjWt = it[1];
+        // Iterate over adjacent nodes and add them to heap if not visited
+        for (auto& edge : adj[currentNode]) {
+            int neighborNode = edge[0];
+            int edgeWeight = edge[1];
 
-            if (!vis[adjNode])
-            {
-                pq.push({adjWt, adjNode});
+            if (!visited[neighborNode]) {
+                minHeap.push({edgeWeight, neighborNode});
             }
         }
     }
 
-    return sm;
+    return totalWeight;
 }

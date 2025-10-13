@@ -1,41 +1,34 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void bfs(int n, int m, vector<int> adj[])
-{
+void bfs(int n, int m, vector<int> adj[]) {
     int vis[n + 1] = {0};
     queue<int> q;
     q.push(1);
     vis[1] = 1;
 
-    while (!q.empty())
-    {
-        int cur = q.front();
+    while (!q.empty()) {
+        int currentNode = q.front();
         q.pop();
 
-        cout << cur << " ";
-        for (auto it : adj[cur])
-        {
-            if (!vis[it])
-            {
-                q.push(it);
-                vis[it] = 1;
+        cout << currentNode << " ";
+        for (auto neighbor : adj[currentNode]) {
+            if (!vis[neighbor]) {
+                q.push(neighbor);
+                vis[neighbor] = 1;
             }
         }
     }
 }
 
-int main()
-{
-
+int main() {
     int n, m;
     cin >> n >> m;
 
     vector<int> adj[n + 1];
 
-    // creation.
-    for (int i = 0; i < m; i++)
-    {
+    // Create adjacency list
+    for (int i = 0; i < m; i++) {
         int u, v;
         cin >> u >> v;
 
@@ -47,3 +40,5 @@ int main()
 
     return 0;
 }
+
+// Practice link: https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1

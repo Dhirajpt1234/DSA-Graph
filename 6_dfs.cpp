@@ -1,28 +1,23 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void dfs(int node, int vis[], vector<int> arr[])
-{
+void dfs(int node, int vis[], vector<int> adj[]) {
     vis[node] = 1;
     cout << node << " ";
-    for (auto it : arr[node])
-    {
-        if (vis[it] == 0)
-        {
-            vis[it] = 1;
-            dfs(it, vis, arr);
+    for (auto neighbor : adj[node]) {
+        if (vis[neighbor] == 0) {
+            vis[neighbor] = 1;
+            dfs(neighbor, vis, adj);
         }
     }
 }
 
-int main()
-{
+int main() {
     int n, m;
     cin >> n >> m;
 
     vector<int> adj[n + 1];
-    for (int i = 0; i < m; i++)
-    {
+    for (int i = 0; i < m; i++) {
         int u, v;
         cin >> u >> v;
 
@@ -35,3 +30,5 @@ int main()
 
     return 0;
 }
+
+// Practice: https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1

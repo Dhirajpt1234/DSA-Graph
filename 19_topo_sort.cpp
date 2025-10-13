@@ -1,45 +1,41 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int main()
-{
-
-	return 0;
+int main() {
+    return 0;
 }
 
-class Solution
-{
+class Solution {
 private:
-	void dfs(int node, vector<int> &vis, stack<int> &st, vector<int> adj[])
-	{
-		vis[node] = 1;
-		for (auto it : adj[node])
-		{
-			if (!vis[it])
-				dfs(it, vis, st, adj);
-		}
-
-		st.push(node); // push node into the stack when it explores all the branches of it.
-	}
+    void dfs(int node, vector<int>& visited, stack<int>& stack, vector<int> adj[]) {
+        visited[node] = 1;
+        for (auto neighbor : adj[node]) {
+            if (!visited[neighbor]) {
+                dfs(neighbor, visited, stack, adj);
+            }
+        }
+        // Push node into the stack when it explores all the branches of it
+        stack.push(node);
+    }
 
 public:
-	// Function to return list containing vertices in Topological order.
-	vector<int> topoSort(int n, vector<int> adj[])
-	{
-		// code here
-		vector<int> vis(n, 0);
-		stack<int> st;
-		vector<int> arr;
+    // Function to return list containing vertices in Topological order
+    vector<int> topoSort(int n, vector<int> adj[]) {
+        vector<int> visited(n, 0);
+        stack<int> stack;
+        vector<int> result;
 
-		for (int i = 0; i < n; i++)
-		{
-			if (!vis[i])
-				dfs(i, vis, st, adj);
-		}
+        for (int i = 0; i < n; i++) {
+            if (!visited[i]) {
+                dfs(i, visited, stack, adj);
+            }
+        }
 
-		while (!st.empty())
-			arr.push_back(st.top()), st.pop();
+        while (!stack.empty()) {
+            result.push_back(stack.top());
+            stack.pop();
+        }
 
-		return arr;
-	}
+        return result;
+    }
 };

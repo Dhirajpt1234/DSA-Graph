@@ -4,41 +4,38 @@ using namespace std;
 
 // } Driver Code Ends
 class Solution {
-    // Function to detect cycle in an undirected graph.
-   bool dfs(int node , int parent , vector<int> & vis , vector<int> adj[])
-    {
-        vis[node] = 1;
+private:
+    // Function to detect cycle in an undirected graph using DFS
+    bool detectCycleDFS(int node, int parent, vector<int>& visited, vector<int> adj[]) {
+        visited[node] = 1;
         
-        for(auto it : adj[node])
-        {
-            if(vis[it] == 0)
-            {
-                vis[it] = 1;
-                if(dfs(it , node , vis , adj))
+        for (auto neighbor : adj[node]) {
+            if (visited[neighbor] == 0) {
+                visited[neighbor] = 1;
+                if (detectCycleDFS(neighbor, node, visited, adj)) {
                     return true;
+                }
+            } else if (neighbor != parent) {
+                return true;
             }
-            else if(it != parent )  return true;
         }
         
         return false;
     }
     
-  public:
-    // Function to detect cycle in an undirected graph.
+public:
+    // Function to detect cycle in an undirected graph
     bool isCycle(int n, vector<int> adj[]) {
-        // Code here
-    
-    vector<int> vis(n , 0);
-    for(int i = 0 ; i < n ; i++)
-    {
-        if(vis[i] == 0)
-        {
-            if(dfs(i , -1 , vis , adj))  return true;
+        vector<int> visited(n, 0);
+        
+        for (int i = 0; i < n; i++) {
+            if (visited[i] == 0) {
+                if (detectCycleDFS(i, -1, visited, adj)) {
+                    return true;
+                }
+            }
         }
-    }
-    return false;
-        
-        
+        return false;
     }
 };
 

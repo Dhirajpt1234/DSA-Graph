@@ -4,72 +4,57 @@ using namespace std;
 
 // } Driver Code Ends
 
-void dfs(int node, vector<int> &vis, vector<int> adj[], stack<int> &st)
-{
-    vis[node] = 1;
-    for (auto it : adj[node])
-    {
-        if (vis[it] == 0)
-        {
-            dfs(it, vis, adj, st);
+void dfs(int node, vector<int>& visited, vector<int> adj[], stack<int>& stack) {
+    visited[node] = 1;
+    for (auto neighbor : adj[node]) {
+        if (visited[neighbor] == 0) {
+            dfs(neighbor, visited, adj, stack);
         }
     }
-
-    st.push(node);
+    stack.push(node);
 }
 
-void dfs2(int node, vector<int> &vis, vector<int> adj[])
-{
-    vis[node] = 1;
-    for (auto it : adj[node])
-    {
-        if (vis[it] == 0)
-        {
-            dfs2(it, vis, adj);
+void dfs2(int node, vector<int>& visited, vector<int> adj[]) {
+    visited[node] = 1;
+    for (auto neighbor : adj[node]) {
+        if (visited[neighbor] == 0) {
+            dfs2(neighbor, visited, adj);
         }
     }
 }
 
-// Function to find number of strongly connected components in the graph.
-int kosaraju(int V, vector<int> adj[])
-{
-    // code here
-    vector<int> vis(V, 0);
-    stack<int> st;
-    // step 1 : store the edges according to finishing time.
-    for (int i = 0; i < V; i++)
-    {
-        if (vis[i] == 0)
-        {
-            dfs(i, vis, adj, st);
+// Function to find number of strongly connected components in the graph using Kosaraju's algorithm
+int kosaraju(int V, vector<int> adj[]) {
+    vector<int> visited(V, 0);
+    stack<int> stack;
+    
+    // Step 1: Store nodes according to finishing time
+    for (int i = 0; i < V; i++) {
+        if (visited[i] == 0) {
+            dfs(i, visited, adj, stack);
         }
     }
 
-    // step 2 : reverse the graph
-    vector<int> adjT[V];
-    for (int i = 0; i < V; i++)
-    {
-        vis[i] = 0;
-        for (auto it : adj[i])
-        {
-            adjT[it].push_back(i);
+    // Step 2: Reverse the graph
+    vector<int> reversedAdj[V];
+    for (int i = 0; i < V; i++) {
+        visited[i] = 0;
+        for (auto neighbor : adj[i]) {
+            reversedAdj[neighbor].push_back(i);
         }
     }
 
-    // step 3 : call dfs again
+    // Step 3: Call DFS on reversed graph
+    int stronglyConnectedComponents = 0;
+    while (!stack.empty()) {
+        int node = stack.top();
+        stack.pop();
 
-    int scc = 0;
-    while (!st.empty())
-    {
-        int node = st.top();
-        st.pop();
-
-        if (vis[node] == 0)
-        {
-            scc++;
-            dfs2(node, vis, adjT);
+        if (visited[node] == 0) {
+            stronglyConnectedComponents++;
+            dfs2(node, visited, reversedAdj);
         }
     }
 
-    return scc;
+    return stronglyConnectedComponents;
 }

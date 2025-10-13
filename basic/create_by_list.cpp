@@ -1,25 +1,25 @@
 #include <bits/stdc++.h>
 using namespace std;
-int main()
-{
+
+int main() {
     int n, m;
     cin >> n >> m;
 
-    vector<int> arr[n + 1];
-    for (int i = 0; i < m; i++)
-    {
+    vector<int> adjacencyList[n + 1];
+    
+    // Create adjacency list
+    for (int i = 0; i < m; i++) {
         int u, v;
         cin >> u >> v;
 
-        arr[u].push_back(v);
-        arr[v].push_back(u);
+        adjacencyList[u].push_back(v);
+        adjacencyList[v].push_back(u);
     }
 
-    for (int i = 1; i < n + 1; i++)
-    {
-        for (int j = 0; j < arr[i].size(); j++)
-        {
-            cout << arr[i][j] << " ";
+    // Print adjacency list
+    for (int i = 1; i < n + 1; i++) {
+        for (int j = 0; j < adjacencyList[i].size(); j++) {
+            cout << adjacencyList[i][j] << " ";
         }
         cout << endl;
     }

@@ -7,49 +7,47 @@ using namespace std;
 // } Driver Code Ends
 // User function template for C++
 
-class Solution
-{
+class Solution {
 public:
-    void shortest_distance(vector<vector<int>> &matrix)
-    {
-        // Code here
+    void shortest_distance(vector<vector<int>>& matrix) {
         int n = matrix.size();
-        for (int i = 0; i < n; i++)
-        {
-            for (int j = 0; j < n; j++)
-            {
-                if (matrix[i][j] == -1)
+        
+        // Initialize matrix: replace -1 with infinity, set diagonal to 0
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (matrix[i][j] == -1) {
                     matrix[i][j] = 1e9;
-                if (i == j)
+                }
+                if (i == j) {
                     matrix[i][j] = 0;
+                }
             }
         }
 
-        for (int via = 0; via < n; via++)
-        {
-            for (int i = 0; i < n; i++)
-            {
-                for (int j = 0; j < n; j++)
-                {
+        // Floyd-Warshall algorithm: try all intermediate vertices
+        for (int via = 0; via < n; via++) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
                     matrix[i][j] = min(matrix[i][j], matrix[i][via] + matrix[via][j]);
                 }
             }
         }
 
         /*
-        //to detect -ve cycles in graph.
-        for(int i = 0 ; i < n ; i++)
-        {
-            if(matrix[i][i] < 0) there is -ve cycle in the graph.
+        // To detect negative cycles in graph:
+        for (int i = 0; i < n; i++) {
+            if (matrix[i][i] < 0) {
+                // There is a negative cycle in the graph
+            }
         }
         */
 
-        for (int i = 0; i < n; i++)
-        {
-            for (int j = 0; j < n; j++)
-            {
-                if (matrix[i][j] == 1e9)
+        // Convert infinity back to -1 for unreachable nodes
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (matrix[i][j] == 1e9) {
                     matrix[i][j] = -1;
+                }
             }
         }
     }

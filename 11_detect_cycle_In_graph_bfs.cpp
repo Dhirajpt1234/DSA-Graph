@@ -3,32 +3,27 @@
 using namespace std;
 
 // } Driver Code Ends
-class Solution
-{
-public:
-    // Function to detect cycle in an undirected graph.
-    bool check(int src, int vis[], vector<int> adj[])
-    {
-        queue<pair<int, int>> q;
-        q.push({src, -1});
-        vis[src] = 1;
+class Solution {
+private:
+    // Function to detect cycle in an undirected graph using BFS
+    bool detectCycleBFS(int source, int visited[], vector<int> adj[]) {
+        queue<pair<int, int>> queue;
+        queue.push({source, -1});
+        visited[source] = 1;
 
-        while (!q.empty())
-        {
-            int node = q.front().first;
-            int parent = q.front().second;
-            q.pop();
-            for (auto it : adj[node])
-            {
-                if (vis[it] == 0)
-                {
-                    vis[it] = 1;
-                    q.push({it, node});
-                }
-                else
-                {
-                    if (it != parent)
+        while (!queue.empty()) {
+            int currentNode = queue.front().first;
+            int parentNode = queue.front().second;
+            queue.pop();
+            
+            for (auto neighbor : adj[currentNode]) {
+                if (visited[neighbor] == 0) {
+                    visited[neighbor] = 1;
+                    queue.push({neighbor, currentNode});
+                } else {
+                    if (neighbor != parentNode) {
                         return true;
+                    }
                 }
             }
         }
@@ -36,18 +31,15 @@ public:
     }
 
 public:
-    // Function to detect cycle in an undirected graph.
-    bool isCycle(int n, vector<int> adj[])
-    {
-        // Code here
-
-        int vis[n] = {0};
-        for (int i = 0; i < n; i++)
-        {
-            if (vis[i] == 0)
-            {
-                if (check(i, vis, adj))
+    // Function to detect cycle in an undirected graph
+    bool isCycle(int n, vector<int> adj[]) {
+        int visited[n] = {0};
+        
+        for (int i = 0; i < n; i++) {
+            if (visited[i] == 0) {
+                if (detectCycleBFS(i, visited, adj)) {
                     return true;
+                }
             }
         }
         return false;
