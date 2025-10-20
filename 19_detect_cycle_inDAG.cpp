@@ -1,4 +1,11 @@
 //https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1
+/*
+Time Complexity:
+- DFS over all vertices and edges → O(V + E)
+
+Space Complexity:
+- vis + path arrays and recursion stack → O(V)
+*/
 
 class Solution {
     

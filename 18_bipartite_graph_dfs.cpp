@@ -1,6 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+/*
+Time Complexity:
+- DFS coloring over all vertices/edges → O(V + E)
+
+Space Complexity:
+- Color/visited arrays + recursion stack → O(V)
+*/
+
 int main()
 {
 

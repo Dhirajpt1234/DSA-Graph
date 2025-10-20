@@ -5,6 +5,14 @@ int main() {
     return 0;
 }
 
+/*
+Time Complexity:
+- DFS-based topological sort visits each vertex/edge once → O(V + E)
+
+Space Complexity:
+- visited array + recursion stack + output stack → O(V)
+*/
+
 class Solution {
 private:
     void dfs(int node, vector<int>& visited, stack<int>& stack, vector<int> adj[]) {

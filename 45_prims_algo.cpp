@@ -2,6 +2,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+/*
+Time Complexity (Adjacency List + Min-Heap):
+- Each edge can be pushed to heap → O(E log V)
+
+Space Complexity:
+- Visited array O(V), heap up to O(E) in worst-case → O(V + E)
+*/
+
 // Function to find sum of weights of edges of the Minimum Spanning Tree using Prim's algorithm
 int spanningTree(int V, vector<vector<int>> adj[]) {
     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> minHeap;

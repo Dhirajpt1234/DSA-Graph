@@ -4,6 +4,15 @@ using namespace std;
 
 // } Driver Code Ends
 
+/*
+Time Complexity:
+- dfs / dfs2 (across all calls in a run): O(V + E)
+- kosaraju: O(V + E) for first DFS + O(V + E) to reverse + O(V + E) for second pass => O(V + E)
+
+Space Complexity:
+- visited vector, call stack (up to O(V)), temporary stack, and reversed graph storage: O(V + E)
+*/
+
 void dfs(int node, vector<int>& visited, vector<int> adj[], stack<int>& stack) {
     visited[node] = 1;
     for (auto neighbor : adj[node]) {

@@ -1,6 +1,13 @@
 class Solution {
 public:
     // Function to find the shortest path from source to all other nodes
+    /*
+    Time Complexity:
+    - BFS on unweighted graph visits each vertex/edge → O(V + E)
+
+    Space Complexity:
+    - Distance array + queue → O(V)
+    */
     vector<int> shortestPath(vector<vector<int>>& adj, int src) {
         int n = adj.size();
         

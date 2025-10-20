@@ -2,6 +2,13 @@ class Solution {
 private:
     bool DFS_DAG(int node, int n, vector<int>& vis, vector<int>& path, 
                  vector<vector<int>>& graph, vector<int>& ans) {
+        /*
+        Time Complexity:
+        - DFS across all vertices/edges → O(V + E)
+
+        Space Complexity:
+        - vis + path + recursion stack → O(V)
+        */
         // Mark current node as visited and in current path
         vis[node] = 1;
         path[node] = 1;

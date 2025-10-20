@@ -1,6 +1,15 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+/*
+Time Complexity (per operation):
+- findParent with path compression: Amortized O(α(N))
+- unionByRank: Amortized O(α(N))
+
+Space Complexity:
+- parent and rank arrays: O(N)
+*/
+
 class DisjointSet {
     vector<int> rank, parent;
 

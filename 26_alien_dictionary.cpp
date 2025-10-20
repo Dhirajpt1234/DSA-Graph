@@ -1,5 +1,14 @@
 class Solution {
 private:
+    /*
+    Time Complexity:
+    - Building precedence edges by comparing adjacent words: O(S) where S is total characters
+    - Topological sort (Kahn) over K chars and E edges: O(K + E)
+    - Overall: O(S + K + E)
+
+    Space Complexity:
+    - Graph + indegree maps and queues: O(K + E)
+    */
     void print(vector<int>& arr) {
         for (auto it : arr) {
             cout << it << " ";

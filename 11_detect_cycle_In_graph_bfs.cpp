@@ -3,6 +3,13 @@
 using namespace std;
 
 // } Driver Code Ends
+/*
+Time Complexity:
+- BFS over all vertices/edges in worst case → O(V + E)
+
+Space Complexity:
+- Visited array + queue → O(V)
+*/
 class Solution {
 private:
     // Function to detect cycle in an undirected graph using BFS

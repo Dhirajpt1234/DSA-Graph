@@ -1,6 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+/*
+Time Complexity:
+- Kahn's algorithm processes each vertex and edge once → O(V + E)
+
+Space Complexity:
+- indegree array + queue + result → O(V)
+*/
+
 // Function to return list containing vertices in Topological order using Kahn's algorithm
 vector<int> topoSort(int V, vector<int> adj[]) {
     int n = V;
