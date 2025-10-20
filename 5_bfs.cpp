@@ -1,6 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+/*
+Time Complexity:
+- BFS traversal visits each vertex and edge once → O(V + E)
+
+Space Complexity:
+- Visited array + queue → O(V)
+*/
+
 void bfs(int n, int m, vector<int> adj[]) {
     int vis[n + 1] = {0};
     queue<int> q;

@@ -7,6 +7,14 @@ using namespace std;
 // } Driver Code Ends
 // User function template for C++
 
+/*
+Time Complexity:
+- Floyd–Warshall triple loop runs O(V^3)
+
+Space Complexity:
+- Uses the input matrix as DP table: O(V^2)
+*/
+
 class Solution {
 public:
     void shortest_distance(vector<vector<int>>& matrix) {

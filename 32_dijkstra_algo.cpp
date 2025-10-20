@@ -1,6 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+/*
+Time Complexity:
+- Dijkstra with set (balanced BST): Each extract/insert O(log V) → O((V + E) log V)
+
+Space Complexity:
+- Distances + set + adjacency → O(V + E)
+*/
+
 class Solution {
 public:
     vector<int> dijkstra(int n, vector<vector<int>> adj[], int source) {

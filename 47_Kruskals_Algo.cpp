@@ -4,6 +4,15 @@ using namespace std;
 
 // } Driver Code Ends
 
+/*
+Time Complexity:
+- Building edge list O(E), sorting edges O(E log E), DSU unions/finds ~ O(E · α(V))
+- Overall dominated by sorting: O(E log E)
+
+Space Complexity:
+- Edge list O(E) + DSU structures O(V) → O(V + E)
+*/
+
 class DisjointSet {
     vector<int> size, parent;
 

@@ -3,6 +3,13 @@
 using namespace std;
 
 // } Driver Code Ends
+/*
+Time Complexity:
+- DFS over all vertices/edges in worst case → O(V + E)
+
+Space Complexity:
+- Visited array + recursion stack → O(V)
+*/
 class Solution {
 private:
     // Function to detect cycle in an undirected graph using DFS

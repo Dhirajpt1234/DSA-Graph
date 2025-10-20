@@ -3,6 +3,13 @@
 using namespace std;
 
 // } Driver Code Ends
+/*
+Time Complexity:
+- BFS coloring over all vertices/edges → O(V + E)
+
+Space Complexity:
+- Color array + queue → O(V)
+*/
 class Solution {
 
   bool bpt(int node, vector<int> &color, vector<int> adj[]) {

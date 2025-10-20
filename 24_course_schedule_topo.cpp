@@ -1,6 +1,13 @@
 class Solution {
 private:
     vector<int> getTopologicalSort(int n, vector<int> adj[]) {
+        /*
+        Time Complexity:
+        - Kahn's algorithm over all vertices/edges → O(V + E)
+
+        Space Complexity:
+        - indegree array + queue + result → O(V)
+        */
         vector<int> indegree(n, 0);
         
         // Calculate indegree for each node

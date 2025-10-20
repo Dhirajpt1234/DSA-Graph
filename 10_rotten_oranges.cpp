@@ -1,4 +1,9 @@
 /*
+Time Complexity:
+- Multi-source BFS over the grid → O(N × M)
+
+Space Complexity:
+- Visited grid + queue in worst case → O(N × M)
 
 https://www.geeksforgeeks.org/problems/rotten-oranges2536/1
 

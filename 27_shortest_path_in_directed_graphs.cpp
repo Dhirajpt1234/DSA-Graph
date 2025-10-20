@@ -1,4 +1,14 @@
 // User function Template for C++
+/*
+Time Complexity:
+- Build adjacency + indegree: O(V + E)
+- Topological sort: O(V + E)
+- Relax edges in topo order: O(V + E)
+- Overall: O(V + E)
+
+Space Complexity:
+- Adjacency list O(V + E) + indegree/dist/queue O(V) → O(V + E)
+*/
 class Solution {
 private:
     void print(vector<pair<int, int>> adj[], int n) {

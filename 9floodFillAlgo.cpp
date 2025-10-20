@@ -1,4 +1,10 @@
 /*
+Time Complexity:
+- DFS/BFS floods each pixel at most once → O(N × M)
+
+Space Complexity:
+- Visited grid/recursion stack/queue → O(N × M)
+
 
 
 

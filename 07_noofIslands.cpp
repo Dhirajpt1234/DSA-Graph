@@ -1,3 +1,11 @@
+/*
+Time Complexity:
+- BFS/DFS visits each cell at most once → O(N × M)
+
+Space Complexity:
+- Visited matrix/queue (worst-case all land) → O(N × M)
+*/
+
 class Solution {
 private:
     bool isValid(int row, int col, int n, int m) {

@@ -1,6 +1,13 @@
 class Solution {
 public:
     vector<int> eventualSafeNodes(vector<vector<int>>& graph) {
+        /*
+        Time Complexity:
+        - Build reverse graph O(V + E), Kahn's BFS O(V + E) → O(V + E)
+
+        Space Complexity:
+        - reverse graph + indegree + queue + result → O(V + E)
+        */
         // Create a reversed graph
         int n = graph.size();
         

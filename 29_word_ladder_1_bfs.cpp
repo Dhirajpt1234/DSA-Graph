@@ -1,5 +1,14 @@
 class Solution {
 private:
+    /*
+    Time Complexity:
+    - Building edges naively by comparing words: O(N^2 · L), N words, L length
+    - BFS traversal: O(N + E); here E ≤ N^2 in naive build
+    - Common bound: O(N^2 · L) naive; with patterns can be O(N · L^2)
+
+    Space Complexity:
+    - Graph + queue + distances → O(N^2) naive; or O(N · L) with patterns
+    */
     void printGraph(unordered_map<string, vector<string>>& adjacencyList) {
         for (auto& node : adjacencyList) {
             cout << node.first << "--> ";

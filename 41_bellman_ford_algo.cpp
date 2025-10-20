@@ -1,6 +1,16 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+/*
+Time Complexity:
+- Relaxation done V-1 times over all edges → O(V · E)
+- Negative cycle check runs over all edges → O(E)
+- Overall: O(V · E)
+
+Space Complexity:
+- Distance array: O(V)
+*/
+
 /*  Function to implement Bellman Ford
  *   edges: vector of vectors which represents the graph
  *   S: source vertex to start traversing graph with
@@ -23,7 +33,7 @@ vector<int> bellman_ford(int V, vector<vector<int>>& edges, int source) {
         }
     }
 
-    // Check for negative weight cycles
+    // Checking for negative weight cycles on the nth iteration
     for (auto& edge : edges) {
         int from = edge[0];
         int to = edge[1];

@@ -1,6 +1,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+/*
+Time Complexity:
+- DFS traversal visits each vertex and edge once → O(V + E)
+
+Space Complexity:
+- Visited array + recursion stack → O(V)
+*/
+
 void dfs(int node, int vis[], vector<int> adj[]) {
     vis[node] = 1;
     cout << node << " ";
